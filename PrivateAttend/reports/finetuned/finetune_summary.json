@@ -1,0 +1,25 @@
+{
+  "finetuned": true,
+  "best_epoch": 1,
+  "val_pretrained": {
+    "tar_at_far_0.01": 0.728292489934604,
+    "tar_at_far_0.001": 0.5852591403104563,
+    "eer": 0.11438976851752622,
+    "genuine_mean": 0.35053548216819763,
+    "impostor_mean": 0.04706554114818573
+  },
+  "val_selected": {
+    "tar_at_far_0.01": 0.7355768111894622,
+    "tar_at_far_0.001": 0.5873071283948893,
+    "eer": 0.10743525797215302,
+    "genuine_mean": 0.3693498373031616,
+    "impostor_mean": 0.04987410455942154
+  },
+  "pretrained_threshold": 0.545,
+  "pretrained_margin": 0.1,
+  "pretrained_eer": 0.12179948361688059,
+  "selected_eer": 0.12148422153708857,
+  "train_identities": 150,
+  "val_identities": 38,
+  "calibration_identities": 62
+}

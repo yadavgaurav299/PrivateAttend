@@ -1,0 +1,668 @@
+{
+  "summary": {
+    "dataset": "Indian face dataset (held-out identities)",
+    "date": "2026-12-18T08:12:25",
+    "recognition_threshold": 0.55,
+    "ambiguous_margin": 0.1,
+    "target_far": 0.001,
+    "template_size": 5,
+    "n_people_used": 62,
+    "n_enrolled": 50,
+    "n_strangers": 12,
+    "images_attempted": 12196,
+    "faces_detected": 11544,
+    "face_detection_rate": 0.9465398491308625,
+    "repeats": 10,
+    "repeats_meeting_target": 10,
+    "threshold_median": 0.53,
+    "threshold_mean": 0.5399999999999999,
+    "threshold_std": 0.05024937810560444,
+    "threshold_min": 0.46,
+    "threshold_max": 0.63,
+    "eer": 0.11925839041732617,
+    "eer_threshold": 0.296,
+    "auc_open_set": 0.8718241387282489,
+    "rank1_accuracy_closed_set": 0.9013738959764475,
+    "operating_point_split0": {
+      "n_genuine": 2038,
+      "n_strangers": 607,
+      "tar": 0.3336604514229637,
+      "tar_ci": [
+        0.3135185709923132,
+        0.3544282472133693
+      ],
+      "frr": 0.6653581943081452,
+      "frr_ci": [
+        0.6445773081303403,
+        0.6855168578421817
+      ],
+      "far": 0.0,
+      "far_ci": [
+        0.0,
+        0.00628902812120196
+      ],
+      "far_events": 0,
+      "misid": 0.0009813542688910696,
+      "misid_ci": [
+        0.00026915836791939463,
+        0.0035712962491282734
+      ],
+      "misid_events": 2
+    },
+    "operating_point_mean_over_splits": {
+      "tar": {
+        "mean": 0.3173568794893385,
+        "std": 0.025688773000813462
+      },
+      "frr": {
+        "mean": 0.6818771774617065,
+        "std": 0.02538141680627707
+      },
+      "far": {
+        "mean": 0.0009276437847866419,
+        "std": 0.002782931354359926
+      },
+      "misid": {
+        "mean": 0.0007659430489550337,
+        "std": 0.0006470760740274991
+      }
+    },
+    "worst_split_far": 0.00927643784786642,
+    "worst_split_misid": 0.001889466225791214,
+    "tar_at_far": [
+      {
+        "far_target": 0.1,
+        "threshold": 0.0,
+        "tar": 0.7482826300294406
+      },
+      {
+        "far_target": 0.01,
+        "threshold": 0.386,
+        "tar": 0.6781157998037292
+      },
+      {
+        "far_target": 0.001,
+        "threshold": 0.447,
+        "tar": 0.5652600588812562
+      }
+    ]
+  },
+  "runs": [
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2038,
+      "n_unenrolled_queries": 607,
+      "genuine_score_percentiles": {
+        "1": 0.10299147665500641,
+        "5": 0.1981991082429886,
+        "50": 0.4741198420524597
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.23759901523590088,
+        "95": 0.33129236102104187,
+        "99": 0.3904399275779724,
+        "100": 0.44611868262290955
+      },
+      "eer_threshold_no_margin": 0.295,
+      "eer_no_margin": 0.12148422153708857,
+      "chosen": {
+        "threshold": 0.515,
+        "margin": 0.1,
+        "tar": 0.3999018645731109,
+        "frr": 0.599116781157998,
+        "misid": 0.0009813542688910696,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9013738959764475,
+      "dataset": "Indian face dataset (held-out identities)",
+      "date": "2026-12-18T08:12:25",
+      "dataset_stats": {
+        "images_attempted": 12196,
+        "faces_detected": 11544
+      },
+      "options": {
+        "0.01": {
+          "threshold": 0.39,
+          "margin": 0.1,
+          "tar": 0.6712463199214916,
+          "frr": 0.32335623159960747,
+          "misid": 0.005397448478900883,
+          "far_open": 0.009884678747940691
+        },
+        "0.005": {
+          "threshold": 0.44,
+          "margin": 0.1,
+          "tar": 0.5809617271835132,
+          "frr": 0.4141315014720314,
+          "misid": 0.004906771344455349,
+          "far_open": 0.0016474464579901153
+        },
+        "0.001": {
+          "threshold": 0.515,
+          "margin": 0.1,
+          "tar": 0.3999018645731109,
+          "frr": 0.599116781157998,
+          "misid": 0.0009813542688910696,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2037,
+      "n_unenrolled_queries": 608,
+      "genuine_score_percentiles": {
+        "1": 0.10758936405181885,
+        "5": 0.2112654447555542,
+        "50": 0.4993393123149872
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.24451658129692078,
+        "95": 0.3553867042064667,
+        "99": 0.45397475361824036,
+        "100": 0.48465412855148315
+      },
+      "eer_threshold_no_margin": 0.31,
+      "eer_no_margin": 0.14717245756142933,
+      "chosen": {
+        "threshold": 0.53,
+        "margin": 0.0,
+        "tar": 0.42464408443789886,
+        "frr": 0.5743740795287187,
+        "misid": 0.0009818360333824251,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9293078055964654,
+      "options": {
+        "0.01": {
+          "threshold": 0.455,
+          "margin": 0.0,
+          "tar": 0.5915562101129112,
+          "frr": 0.40402552773686795,
+          "misid": 0.004418262150220913,
+          "far_open": 0.008223684210526315
+        },
+        "0.005": {
+          "threshold": 0.46,
+          "margin": 0.0,
+          "tar": 0.5827196858124694,
+          "frr": 0.41335297005400096,
+          "misid": 0.0039273441335297005,
+          "far_open": 0.004934210526315789
+        },
+        "0.001": {
+          "threshold": 0.53,
+          "margin": 0.0,
+          "tar": 0.42464408443789886,
+          "frr": 0.5743740795287187,
+          "misid": 0.0009818360333824251,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2058,
+      "n_unenrolled_queries": 587,
+      "genuine_score_percentiles": {
+        "1": 0.10731733590364456,
+        "5": 0.21332915127277374,
+        "50": 0.4685938060283661
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.23997387290000916,
+        "95": 0.33640655875205994,
+        "99": 0.3907336890697479,
+        "100": 0.42560866475105286
+      },
+      "eer_threshold_no_margin": 0.3,
+      "eer_no_margin": 0.13883991172521576,
+      "chosen": {
+        "threshold": 0.6,
+        "margin": 0.0,
+        "tar": 0.19096209912536444,
+        "frr": 0.8085519922254616,
+        "misid": 0.00048590864917395527,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9067055393586005,
+      "options": {
+        "0.01": {
+          "threshold": 0.35,
+          "margin": 0.1,
+          "tar": 0.7142857142857143,
+          "frr": 0.2789115646258503,
+          "misid": 0.006802721088435374,
+          "far_open": 0.008517887563884156
+        },
+        "0.005": {
+          "threshold": 0.46,
+          "margin": 0.1,
+          "tar": 0.5126336248785228,
+          "frr": 0.4834791059280855,
+          "misid": 0.003887269193391642,
+          "far_open": 0.0
+        },
+        "0.001": {
+          "threshold": 0.6,
+          "margin": 0.0,
+          "tar": 0.19096209912536444,
+          "frr": 0.8085519922254616,
+          "misid": 0.00048590864917395527,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2106,
+      "n_unenrolled_queries": 539,
+      "genuine_score_percentiles": {
+        "1": 0.10954339802265167,
+        "5": 0.21375644207000732,
+        "50": 0.46717023849487305
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.23613393306732178,
+        "95": 0.40284910798072815,
+        "99": 0.5469032526016235,
+        "100": 0.6255472302436829
+      },
+      "eer_threshold_no_margin": 0.305,
+      "eer_no_margin": 0.13488495631352776,
+      "chosen": {
+        "threshold": 0.63,
+        "margin": 0.0,
+        "tar": 0.14577397910731243,
+        "frr": 0.8542260208926875,
+        "misid": 0.0,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9169040835707503,
+      "options": {
+        "0.01": {
+          "threshold": 0.55,
+          "margin": 0.0,
+          "tar": 0.2929724596391263,
+          "frr": 0.7056030389363722,
+          "misid": 0.0014245014245014246,
+          "far_open": 0.00927643784786642
+        },
+        "0.005": {
+          "threshold": 0.595,
+          "margin": 0.0,
+          "tar": 0.20655270655270655,
+          "frr": 0.7934472934472935,
+          "misid": 0.0,
+          "far_open": 0.0037105751391465678
+        },
+        "0.001": {
+          "threshold": 0.63,
+          "margin": 0.0,
+          "tar": 0.14577397910731243,
+          "frr": 0.8542260208926875,
+          "misid": 0.0,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2103,
+      "n_unenrolled_queries": 542,
+      "genuine_score_percentiles": {
+        "1": 0.10696261376142502,
+        "5": 0.2157333642244339,
+        "50": 0.4665986895561218
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.246401846408844,
+        "95": 0.33214426040649414,
+        "99": 0.35123565793037415,
+        "100": 0.41270262002944946
+      },
+      "eer_threshold_no_margin": 0.305,
+      "eer_no_margin": 0.1474764569329003,
+      "chosen": {
+        "threshold": 0.46,
+        "margin": 0.1,
+        "tar": 0.5097479790775084,
+        "frr": 0.4893009985734665,
+        "misid": 0.0009510223490252021,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9063242986210176,
+      "options": {
+        "0.01": {
+          "threshold": 0.35,
+          "margin": 0.05,
+          "tar": 0.738944365192582,
+          "frr": 0.25106990014265335,
+          "misid": 0.009985734664764621,
+          "far_open": 0.00922509225092251
+        },
+        "0.005": {
+          "threshold": 0.375,
+          "margin": 0.1,
+          "tar": 0.6695197337137423,
+          "frr": 0.3281027104136947,
+          "misid": 0.0023775558725630053,
+          "far_open": 0.0036900369003690036
+        },
+        "0.001": {
+          "threshold": 0.46,
+          "margin": 0.1,
+          "tar": 0.5097479790775084,
+          "frr": 0.4893009985734665,
+          "misid": 0.0009510223490252021,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2110,
+      "n_unenrolled_queries": 535,
+      "genuine_score_percentiles": {
+        "1": 0.11458742618560791,
+        "5": 0.22100207209587097,
+        "50": 0.46648311614990234
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.22820661962032318,
+        "95": 0.31233468651771545,
+        "99": 0.3720262050628662,
+        "100": 0.4342579245567322
+      },
+      "eer_threshold_no_margin": 0.29,
+      "eer_no_margin": 0.1105904238827125,
+      "chosen": {
+        "threshold": 0.505,
+        "margin": 0.1,
+        "tar": 0.4056872037914692,
+        "frr": 0.5933649289099526,
+        "misid": 0.0009478672985781991,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9071090047393365,
+      "options": {
+        "0.01": {
+          "threshold": 0.305,
+          "margin": 0.1,
+          "tar": 0.7350710900473933,
+          "frr": 0.25876777251184835,
+          "misid": 0.006161137440758294,
+          "far_open": 0.009345794392523364
+        },
+        "0.005": {
+          "threshold": 0.405,
+          "margin": 0.1,
+          "tar": 0.6118483412322275,
+          "frr": 0.38341232227488153,
+          "misid": 0.004739336492890996,
+          "far_open": 0.0
+        },
+        "0.001": {
+          "threshold": 0.505,
+          "margin": 0.1,
+          "tar": 0.4056872037914692,
+          "frr": 0.5933649289099526,
+          "misid": 0.0009478672985781991,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2048,
+      "n_unenrolled_queries": 597,
+      "genuine_score_percentiles": {
+        "1": 0.13523313403129578,
+        "5": 0.22270920872688293,
+        "50": 0.47404634952545166
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.2402220070362091,
+        "95": 0.35229822993278503,
+        "99": 0.40051203966140747,
+        "100": 0.44742611050605774
+      },
+      "eer_threshold_no_margin": 0.31,
+      "eer_no_margin": 0.12935936191373534,
+      "chosen": {
+        "threshold": 0.53,
+        "margin": 0.1,
+        "tar": 0.3681640625,
+        "frr": 0.630859375,
+        "misid": 0.0009765625,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9150390625,
+      "options": {
+        "0.01": {
+          "threshold": 0.405,
+          "margin": 0.05,
+          "tar": 0.65478515625,
+          "frr": 0.33642578125,
+          "misid": 0.0087890625,
+          "far_open": 0.008375209380234505
+        },
+        "0.005": {
+          "threshold": 0.42,
+          "margin": 0.1,
+          "tar": 0.6162109375,
+          "frr": 0.38037109375,
+          "misid": 0.00341796875,
+          "far_open": 0.0033500837520938024
+        },
+        "0.001": {
+          "threshold": 0.53,
+          "margin": 0.1,
+          "tar": 0.3681640625,
+          "frr": 0.630859375,
+          "misid": 0.0009765625,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2096,
+      "n_unenrolled_queries": 549,
+      "genuine_score_percentiles": {
+        "1": 0.12134416401386261,
+        "5": 0.21875759959220886,
+        "50": 0.47626572847366333
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.24161633849143982,
+        "95": 0.35178324580192566,
+        "99": 0.39564889669418335,
+        "100": 0.4219873547554016
+      },
+      "eer_threshold_no_margin": 0.305,
+      "eer_no_margin": 0.12792212419527527,
+      "chosen": {
+        "threshold": 0.49,
+        "margin": 0.1,
+        "tar": 0.44990458015267176,
+        "frr": 0.5491412213740458,
+        "misid": 0.0009541984732824427,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9131679389312977,
+      "options": {
+        "0.01": {
+          "threshold": 0.39,
+          "margin": 0.1,
+          "tar": 0.6560114503816794,
+          "frr": 0.3387404580152672,
+          "misid": 0.005248091603053435,
+          "far_open": 0.007285974499089253
+        },
+        "0.005": {
+          "threshold": 0.415,
+          "margin": 0.1,
+          "tar": 0.612118320610687,
+          "frr": 0.383587786259542,
+          "misid": 0.004293893129770993,
+          "far_open": 0.0018214936247723133
+        },
+        "0.001": {
+          "threshold": 0.49,
+          "margin": 0.1,
+          "tar": 0.44990458015267176,
+          "frr": 0.5491412213740458,
+          "misid": 0.0009541984732824427,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2117,
+      "n_unenrolled_queries": 528,
+      "genuine_score_percentiles": {
+        "1": 0.12063118815422058,
+        "5": 0.22101134061813354,
+        "50": 0.47840407490730286
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.23590227961540222,
+        "95": 0.4068302512168884,
+        "99": 0.4786229133605957,
+        "100": 0.5328147411346436
+      },
+      "eer_threshold_no_margin": 0.32,
+      "eer_no_margin": 0.1416415274616739,
+      "chosen": {
+        "threshold": 0.59,
+        "margin": 0.0,
+        "tar": 0.2418516769012754,
+        "frr": 0.757203589985829,
+        "misid": 0.000944733112895607,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.9258384506376949,
+      "options": {
+        "0.01": {
+          "threshold": 0.48,
+          "margin": 0.0,
+          "tar": 0.4955125177137459,
+          "frr": 0.4992914501653283,
+          "misid": 0.0051960321209258385,
+          "far_open": 0.00946969696969697
+        },
+        "0.005": {
+          "threshold": 0.5,
+          "margin": 0.0,
+          "tar": 0.4383561643835616,
+          "frr": 0.5573925366084082,
+          "misid": 0.004251299008030231,
+          "far_open": 0.003787878787878788
+        },
+        "0.001": {
+          "threshold": 0.59,
+          "margin": 0.0,
+          "tar": 0.2418516769012754,
+          "frr": 0.757203589985829,
+          "misid": 0.000944733112895607,
+          "far_open": 0.0
+        }
+      }
+    },
+    {
+      "n_people_total": 62,
+      "n_enrolled": 50,
+      "n_unenrolled": 12,
+      "template_size": 5,
+      "n_genuine_queries": 2090,
+      "n_unenrolled_queries": 555,
+      "genuine_score_percentiles": {
+        "1": 0.13172239065170288,
+        "5": 0.21419145166873932,
+        "50": 0.46547064185142517
+      },
+      "unenrolled_best_score_percentiles": {
+        "50": 0.23407207429409027,
+        "95": 0.32595711946487427,
+        "99": 0.3894605338573456,
+        "100": 0.4091684818267822
+      },
+      "eer_threshold_no_margin": 0.295,
+      "eer_no_margin": 0.11686064054485107,
+      "chosen": {
+        "threshold": 0.55,
+        "margin": 0.1,
+        "tar": 0.2875598086124402,
+        "frr": 0.7114832535885167,
+        "misid": 0.0009569377990430622,
+        "far_open": 0.0
+      },
+      "target_far": 0.001,
+      "rank1_accuracy_closed_set": 0.8980861244019138,
+      "options": {
+        "0.01": {
+          "threshold": 0.38,
+          "margin": 0.1,
+          "tar": 0.662200956937799,
+          "frr": 0.3282296650717703,
+          "misid": 0.009569377990430622,
+          "far_open": 0.007207207207207207
+        },
+        "0.005": {
+          "threshold": 0.47,
+          "margin": 0.1,
+          "tar": 0.4789473684210526,
+          "frr": 0.5162679425837321,
+          "misid": 0.004784688995215311,
+          "far_open": 0.0
+        },
+        "0.001": {
+          "threshold": 0.55,
+          "margin": 0.1,
+          "tar": 0.2875598086124402,
+          "frr": 0.7114832535885167,
+          "misid": 0.0009569377990430622,
+          "far_open": 0.0
+        }
+      }
+    }
+  ]
+}
