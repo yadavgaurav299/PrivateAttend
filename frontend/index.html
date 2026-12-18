@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112235">
+  <title>PrivateAttend</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
+    <img class="welcome-backdrop" src="/assets/campus-banner.png" alt="">
+    <div class="welcome-shade"></div>
+    <header class="welcome-nav">
+      <a class="welcome-brand" href="#" aria-label="PrivateAttend home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>PrivateAttend</span>
+      </a>
+      <span class="welcome-tag">CAMPUS ATTENDANCE, SIMPLIFIED</span>
+    </header>
+    <div class="welcome-content">
+      <p class="welcome-kicker"><span></span> A SMARTER WAY TO TAKE ATTENDANCE</p>
+      <h1 id="welcome-title">Every class.<br><span>Every face.</span></h1>
+      <p class="welcome-copy">A simple, secure attendance experience built for your campus community.</p>
+      <button id="enter-app" class="enter-button" type="button">
+        <span>Enter attendance</span><span class="enter-arrow" aria-hidden="true">↗</span>
+      </button>
+      <p class="welcome-footnote"><span aria-hidden="true">▣</span> Your records stay on the host laptop</p>
+    </div>
+    <div class="welcome-bottom">
+      <span>PRIVATEATTEND · CAMPUS PORTAL</span>
+      <span class="welcome-scroll"><i></i> YOUR CAMPUS, CONNECTED</span>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">LOCAL CAMPUS ATTENDANCE</p>
+          <h1>PrivateAttend</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refresh-dashboard" class="topbar-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">↻ <span>Refresh</span></button>
+        <div class="connection">
+          <span id="connection-indicator" class="indicator"></span>
+          <span id="connection-label">Disconnected</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    <section class="access panel" aria-label="Host connection">
+      <div>
+        <div class="access-title"><span class="lock-icon" aria-hidden="true">⌑</span><h2>Connect to host laptop</h2></div>
+        <p>Enter the access token printed by PrivateAttend on the host laptop.</p>
+      </div>
+      <form id="access-form" class="access-form">
+        <input id="access-token" type="password" autocomplete="off" placeholder="Host access token" required>
+        <button id="token-visibility" class="button secondary compact" type="button" aria-label="Show access token">Show</button>
+        <button class="button primary" type="submit">Connect</button>
+        <button id="disconnect-button" class="button secondary hidden" type="button">Disconnect</button>
+      </form>
+      <p id="access-error" class="error-message" role="alert"></p>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="dashboard"><span class="tab-icon">⌂</span>Overview</button>
+      <button class="tab" data-tab="students"><span class="tab-icon">♙</span>Students</button>
+      <button class="tab" data-tab="professors"><span class="tab-icon">♧</span>Professors</button>
+      <button class="tab" data-tab="classes"><span class="tab-icon">▦</span>Classes &amp; attendance</button>
+    </nav>
+
+    <section id="dashboard" class="tab-content active">
+      <div class="page-intro">
+        <div><p class="eyebrow">AT A GLANCE</p><h2>Attendance overview</h2><p>Manage enrollment, start a class, and review activity from one place.</p></div>
+        <button class="button primary" data-open-tab="classes">Open classes <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="stats">
+        <article class="stat panel"><div class="stat-icon blue">♙</div><div><span>Enrolled students</span><strong id="student-count">—</strong></div></article>
+        <article class="stat panel"><div class="stat-icon violet">♧</div><div><span>Professors</span><strong id="professor-count">—</strong></div></article>
+        <article class="stat panel"><div class="stat-icon amber">▦</div><div><span>Classes held</span><strong id="class-count">—</strong></div></article>
+        <article class="stat panel"><div class="stat-icon green">✓</div><div><span>Attendance entries</span><strong id="attendance-count">—</strong></div></article>
+      </div>
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">LIVE STATUS</p><h2>Current class</h2></div></div>
+        <div id="active-class-card" class="empty-state">No active class.</div>
+      </article>
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest attendance</h2></div><button class="text-button" data-open-tab="classes">View all <span aria-hidden="true">→</span></button></div>
+        <div id="recent-attendance"></div>
+      </article>
+    </section>
+
+    <section id="students" class="tab-content">
+      <article class="panel section-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">BIOMETRIC ENROLLMENT</p><h2>Students</h2></div>
+          <button id="show-student-form" class="button primary">Enroll student</button>
+        </div>
+        <form id="student-form" class="form-grid hidden">
+          <label>Roll number<input name="id" required maxlength="64" autocomplete="off"></label>
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>Department<input name="department" required placeholder="e.g. DSE"></label>
+          <div class="form-actions"><button class="button primary" type="submit">Start camera enrollment</button><button class="button secondary cancel-form" type="button">Cancel</button></div>
+        </form>
+        <div class="table-toolbar">
+          <p id="student-list-count" class="list-count">Student directory</p>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="student-search" type="search" placeholder="Search students" aria-label="Search students"></label>
+        </div>
+        <div id="students-table"></div>
+      </article>
+    </section>
+
+    <section id="professors" class="tab-content">
+      <article class="panel section-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">BIOMETRIC ENROLLMENT</p><h2>Professors</h2></div>
+          <button id="show-professor-form" class="button primary">Enroll professor</button>
+        </div>
+        <form id="professor-form" class="form-grid hidden">
+          <label>Professor ID<input name="id" required maxlength="64" autocomplete="off"></label>
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>Professor code<input name="code" type="password" required autocomplete="off"></label>
+          <p class="form-hint">Use the professor code configured by the host application.</p>
+          <div class="form-actions"><button class="button primary" type="submit">Start camera enrollment</button><button class="button secondary cancel-form" type="button">Cancel</button></div>
+        </form>
+        <div class="table-toolbar">
+          <p id="professor-list-count" class="list-count">Professor directory</p>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="professor-search" type="search" placeholder="Search professors" aria-label="Search professors"></label>
+        </div>
+        <div id="professors-table"></div>
+      </article>
+    </section>
+
+    <section id="classes" class="tab-content">
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">PROFESSOR AUTHENTICATION</p><h2>Start a class</h2></div></div>
+        <form id="class-form" class="form-grid">
+          <label>Professor<select name="professor_id" id="professor-select" required><option value="">Select a professor</option></select></label>
+          <label>Professor code<input name="code" type="password" required autocomplete="off"></label>
+          <label>Course name<input name="course" required></label>
+          <div class="form-actions"><button class="button primary" type="submit">Verify professor &amp; start</button></div>
+        </form>
+        <p class="form-hint">Camera verification requires three matching frames. Only one class can be active at a time.</p>
+      </article>
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">CAMERA RECOGNITION</p><h2>Take attendance</h2></div></div>
+        <div id="attendance-controls" class="empty-state">Connect and start a class to begin attendance.</div>
+        <div id="live-results" class="live-results" aria-live="polite"></div>
+      </article>
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">SAVED ON THE HOST LAPTOP</p><h2>Attendance records</h2></div><button id="export-attendance" class="button secondary">Export CSV</button></div>
+        <div class="table-toolbar">
+          <p id="attendance-list-count" class="list-count">Attendance history</p>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="attendance-search" type="search" placeholder="Search by student, course, or ID" aria-label="Search attendance"></label>
+        </div>
+        <div id="attendance-table"></div>
+      </article>
+      <article class="panel section-card">
+        <div class="section-heading"><div><p class="eyebrow">HISTORY</p><h2>Classes</h2></div></div>
+        <div id="classes-table"></div>
+      </article>
+    </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <dialog id="camera-dialog" class="camera-dialog">
+    <div class="camera-header">
+      <div><p class="eyebrow">CAMERA</p><h2 id="camera-title">Face capture</h2></div>
+      <button id="camera-close" class="icon-button" aria-label="Close camera">×</button>
+    </div>
+    <p id="camera-prompt" class="camera-prompt"></p>
+    <div class="capture-progress" aria-label="Enrollment progress"><span id="capture-progress-bar"></span></div>
+    <div class="video-wrap">
+      <video id="camera-video" autoplay muted playsinline></video>
+      <canvas id="camera-overlay"></canvas>
+    </div>
+    <p id="camera-status" class="camera-status" aria-live="polite"></p>
+    <div class="camera-actions">
+      <button id="camera-action" class="button primary">Capture</button>
+      <button id="camera-cancel" class="button secondary">Cancel</button>
+    </div>
+  </dialog>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
