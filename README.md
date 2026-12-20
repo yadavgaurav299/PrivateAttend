@@ -1,4 +1,4 @@
-# PrivateAttend: IISER Bhopal Attendance Portal
+# PrivateAttend: Attendance Portal
 
 A local-first, face-recognition attendance prototype. A Python app on a laptop serves a browser interface for student/professor enrollment, class management and live attendance. Camera frames are processed in memory on the laptop; only 512-number face embeddings (not photos) are stored, in `data/` on the laptop. Names, classes and attendance records can optionally be kept in [Supabase](#optional-supabase-cloud-database).
 
